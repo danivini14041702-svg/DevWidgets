@@ -3,6 +3,7 @@ import 'package:dev_widgets/src/impl/layout/yaru/providers/selected_tool_provide
 import 'package:dev_widgets/src/tool.dart';
 import 'package:dev_widgets/src/impl/settings/settings_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:yaru/yaru.dart';
@@ -30,20 +31,20 @@ class HomeCard extends StatelessWidget {
               onTap: () {
                 ref.read(selectedToolProvider.notifier).state = tool;
                 ref.read(selectedGroupProvider.notifier).state = null;
-                context.go(tool.route);
+                context.push(tool.route);
               },
               selected: false,
               child: Stack(
                 children: <Widget>[
                   SizedBox(
-                    height: 200,
+                    height: MediaQuery.of(context).size.width < 600 ? 96 : 200,
                     child: ListTile(
                       mouseCursor: SystemMouseCursors.click,
                       leading: Icon(tool.icon),
                       title: Text(tool.fullTitle),
                       subtitle: Text(
                         tool.description,
-                        maxLines: 3,
+                        maxLines: MediaQuery.of(context).size.width < 600 ? 1 : 3,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -55,7 +56,7 @@ class HomeCard extends StatelessWidget {
                       final isFavorite = favorites.contains(tool.name);
 
                       return Visibility(
-                        visible: isFavoriteVisible,
+                        visible: isFavoriteVisible || defaultTargetPlatform == TargetPlatform.android,
                         child: Align(
                           alignment: Alignment.topRight,
                           child: IconButton(

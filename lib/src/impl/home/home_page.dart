@@ -22,11 +22,11 @@ class HomePage extends ConsumerWidget {
       itemCount: tools.length,
       padding: const EdgeInsets.all(8.0),
       shrinkWrap: true,
-      gridDelegate: const ResponsiveGridDelegate(
-          crossAxisSpacing: 100,
-          mainAxisSpacing: 50,
-          childAspectRatio: 3 / 1.5,
-          maxCrossAxisExtent: 300,
+      gridDelegate: ResponsiveGridDelegate(
+          crossAxisSpacing: MediaQuery.of(context).size.width < 600 ? 8 : 100,
+          mainAxisSpacing: MediaQuery.of(context).size.width < 600 ? 8 : 50,
+          childAspectRatio: MediaQuery.of(context).size.width < 600 ? 4 / 1 : 3 / 1.5,
+          maxCrossAxisExtent: MediaQuery.of(context).size.width < 600 ? 600 : 300,
           minCrossAxisExtent: 300),
       itemBuilder: (BuildContext context, int index) => HomeCard(tools[index]),
     );

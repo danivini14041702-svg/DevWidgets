@@ -69,7 +69,7 @@ class IOEditor extends StatelessWidget {
             ),
           Container(
             margin: const EdgeInsets.all(8.0),
-            height: 280,
+            height: MediaQuery.of(context).size.width < 600 ? 200 : 280,
             child: CodeEditorWrapper(
               usesCodeControllers: usesCodeControllers,
               textEditingController: inputController,
@@ -91,7 +91,7 @@ class IOEditor extends StatelessWidget {
             ),
           Container(
             margin: const EdgeInsets.all(8.0),
-            height: 280,
+            height: MediaQuery.of(context).size.width < 600 ? 200 : 280,
             child: CodeEditorWrapper(
               usesCodeControllers: usesCodeControllers,
               readOnly: true,
@@ -137,7 +137,7 @@ class IOEditor extends StatelessWidget {
     return MultiSplitViewTheme(
       data: MultiSplitViewThemeData(dividerThickness: 5),
       child: MultiSplitView(
-        axis: isVerticalLayout ? Axis.vertical : Axis.horizontal,
+        axis: (isVerticalLayout || MediaQuery.of(context).size.width < 600) ? Axis.vertical : Axis.horizontal,
         dividerBuilder: (axis, index, resizable, dragging, highlighted,
                 themeData) =>
             MultiSplitViewDivider(dragging: dragging, highlighted: highlighted),

@@ -3,7 +3,7 @@ name: Build DevWidgets Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, ui-mobile ]
 
 jobs:
   build-android:
@@ -34,6 +34,26 @@ jobs:
         run: |
           flutter create --platforms=android --org br.com.devwidgets .
           flutter pub get
+
+      - name: Patch AndroidManifest (label, teclado, back callback)
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = re.sub(r'android:label="[^"]*"', 'android:label="DevWidgets"', s)
+          if 'android:enableOnBackInvokedCallback' not in s:
+              s = s.replace('<application', '<application\n        android:enableOnBackInvokedCallback="true"', 1)
+          if 'android:windowSoftInputMode' not in s:
+              s = re.sub(
+                  r'(<activity[^>]*android:name="\.MainActivity")',
+                  r'\1\n            android:windowSoftInputMode="adjustResize"',
+                  s,
+              )
+          p.write_text(s)
+          print(p.read_text()[:1200])
+          PY
 
       - name: Desativar lint bloqueante no build release
         run: |

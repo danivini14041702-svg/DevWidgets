@@ -45,7 +45,7 @@ class _ApplicationSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.public),
               trailing: Row(
-                mainAxisSize: MainAxisSize.min,
+               mainAxisSize: MainAxisSize.min,  mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     "language".tr(),
@@ -68,7 +68,7 @@ class _ApplicationSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.dark_mode),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "brightness".tr(),
                     style: const TextStyle(fontSize: 18),
@@ -103,7 +103,7 @@ class _ApplicationSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.accessibility),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "high_contrast".tr(),
                     style: const TextStyle(fontSize: 18),
@@ -125,14 +125,14 @@ class _ApplicationSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.brush),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "primary_color".tr(),
                     style: const TextStyle(fontSize: 18),
                   ),
                   const SizedBox(width: 8),
                   SizedBox(
-                    width: 300,
+                    width: 160,
                     child: Wrap(
                       crossAxisAlignment: WrapCrossAlignment.start,
                       alignment: WrapAlignment.start,
@@ -178,7 +178,7 @@ class _TextEditorSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.edit),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "theme".tr(),
                     style: const TextStyle(fontSize: 18),
@@ -200,14 +200,14 @@ class _TextEditorSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.format_size),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "font_size".tr(),
                     style: const TextStyle(fontSize: 18),
                   ),
                   const SizedBox(width: 8),
                   SizedBox(
-                    width: MediaQuery.of(context).size.width / 20,
+                    width: 80,
                     height: MediaQuery.of(context).size.height / 20,
                     child: TextField(
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -236,7 +236,7 @@ class _TextEditorSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.house),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "font_family".tr(),
                     style: const TextStyle(fontSize: 18),
@@ -259,7 +259,7 @@ class _TextEditorSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.wrap_text),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "wrap_text".tr(),
                     style: const TextStyle(fontSize: 18),
@@ -281,7 +281,7 @@ class _TextEditorSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.format_list_numbered),
               trailing: Row(
-                children: [
+                mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "display_line_numbers".tr(),
                     style: const TextStyle(fontSize: 18),
@@ -311,98 +311,33 @@ class _About extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
     final buildInfo = ref.watch(buildInfoProvider);
-
     return Container(
       margin: const EdgeInsets.all(8.0),
       child: YaruSection(
         headline: Text("about".tr()),
-        child: Column(
-          children: [
-            MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                behavior: HitTestBehavior.deferToChild,
-                onTap: () =>
-                    showAboutDialog(context: context, useRootNavigator: false),
-                child: YaruTile(
-                  enabled: true,
-                  trailing: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            "licenses".tr(),
-                            style: const TextStyle(fontSize: 18),
-                          ),
-                          Text("licenses_description".tr()),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      const SizedBox.shrink(),
-                    ],
-                  ),
-                  padding: const EdgeInsets.all(8.0),
-                  leading: const Icon(Icons.document_scanner),
-                ),
-              ),
+        child: Column(children: [
+          ListTile(
+            leading: const Icon(Icons.document_scanner),
+            title: Text("licenses".tr()),
+            subtitle: Text("licenses_description".tr()),
+            onTap: () => showAboutDialog(context: context, useRootNavigator: false),
+          ),
+          ListTile(
+            leading: const Icon(Icons.code),
+            title: Text("repository".tr()),
+            subtitle: Text("repository_about".tr()),
+            onTap: () async => await launchUrl(Uri.parse("https://www.github.com/gumbarros/DevWidgets")),
+          ),
+          ListTile(
+            leading: const Icon(Icons.computer),
+            title: Text("build_info".tr()),
+            subtitle: buildInfo.when(
+              loading: () => const Text("..."),
+              data: (data) => Text(data),
+              error: (e, _) => Text(e.toString()),
             ),
-            MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: () async {
-                  await launchUrl(
-                      Uri.parse("https://www.github.com/gumbarros/DevWidgets"));
-                },
-                child: YaruTile(
-                  enabled: true,
-                  trailing: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            "repository".tr(),
-                            style: const TextStyle(fontSize: 18),
-                          ),
-                          Text("repository_about".tr()),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      const SizedBox.shrink(),
-                    ],
-                  ),
-                  padding: const EdgeInsets.all(8.0),
-                  leading: const Icon(Icons.code),
-                ),
-              ),
-            ),
-            YaruTile(
-              enabled: true,
-              trailing: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        "build_info".tr(),
-                        style: const TextStyle(fontSize: 18),
-                      ),
-                      buildInfo.when(
-                        loading: () => Text("..."),
-                        data: (data) => Text(data),
-                        error: (error, _) => Text(error.toString()),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  const SizedBox.shrink(),
-                ],
-              ),
-              padding: const EdgeInsets.all(8.0),
-              leading: const Icon(Icons.computer),
-            ),
-          ],
-        ),
+          ),
+        ]),
       ),
     );
   }
