@@ -1,0 +1,48 @@
+name: Build DevWidgets Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Mostrar versão do Flutter
+        run: flutter --version
+
+      - name: Gerar runner Android e resolver dependências
+        run: |
+          flutter create --platforms=android --org br.com.devwidgets .
+          flutter pub get
+
+      - name: Compilar APK release (debug keystore do template)
+        run: |
+          flutter build apk --release
+          ls -lh build/app/outputs/flutter-apk/
+
+      - name: Enviar APK como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: devwidgets-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
