@@ -45,8 +45,7 @@ class _ApplicationSettings extends ConsumerWidget {
               padding: const EdgeInsets.all(8.0),
               leading: const Icon(Icons.public),
               trailing: Row(
-               mainAxisSize: MainAxisSize.min,  mainAxisSize: MainAxisSize.min,
-                children: [
+               mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     "language".tr(),
                     style: const TextStyle(fontSize: 18),
